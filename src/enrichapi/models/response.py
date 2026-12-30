@@ -72,6 +72,26 @@ class OenbResponse(BaseInstitutionResponse):
         default=None, description="Type of input identifier used"
     )
 
+class ObvResponse(BaseInstitutionResponse):
+    """The explicit footprint for the Österreichischer Bibliothekenverbund."""
+
+    iName: Literal["obv"] = "obv"
+
+    # updated: added "isbn" here
+    identifierType: Literal["barcode", "bibId", "ac", "isbn"] | None = Field(
+        default=None, description="Type of input identifier used"
+    )
+
+class TuwResponse(BaseInstitutionResponse):
+    """The explicit footprint for the Technische Universität Wien."""
+
+    iName: Literal["tuw"] = "tuw"
+
+    # updated: added "isbn" here
+    identifierType: Literal["barcode", "bibId", "ac", "isbn"] | None = Field(
+        default=None, description="Type of input identifier used"
+    )
+
 class GbvResponse(BaseInstitutionResponse):
     """The explicit footprint for the GBV / K10plus library network."""
     iName: Literal["gbv"] = "gbv"
@@ -109,6 +129,8 @@ class BibliographicLibraryResponse(BaseModel):
         Union[
             Annotated[OenbResponse, Tag("oenb")],
             Annotated[GbvResponse, Tag("gbv")],
+            Annotated[ObvResponse, Tag("obv")],
+            Annotated[TuwResponse, Tag("tuw")],
             Annotated[DnbResponse, Tag("dnb")]
         ],
         Discriminator(resolveInstitutionType)
