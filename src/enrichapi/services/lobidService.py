@@ -10,11 +10,11 @@ logger = logging.getLogger(__name__)
 class LobidService:
     def __init__(self, client: httpx.AsyncClient):
         self.client = client
-        self.baseUrl = "https://lobid.org/gnd"
+        self.baseUrl = "https://www2.ub.tuwien.ac.at/gnd"
 
     async def fetchGndData(self, gndId: str | None) -> dict[str, Any]:
         """
-        Fetches GND JSON from Lobid and validates into DataLobidGND.
+        Fetches GND JSON from tuw Lobid-clone and validates into DataLobidGND.
         Returns a standardized EnrichmentEnvelope dictionary containing 
         status, diagnostic message, and payload data.
         """
@@ -29,7 +29,7 @@ class LobidService:
             }
 
         cleanId = gndId.strip()
-        url = f"{self.baseUrl}/{cleanId}.json"
+        url = f"{self.baseUrl}/{cleanId}"
 
         logger.info(f"[Lobid] Initiating GND lookup | gndId='{cleanId}' url='{url}'")
         startTime = time.perf_counter()

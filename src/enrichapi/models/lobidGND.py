@@ -17,7 +17,7 @@ class LobidGndSameAs(BaseModel):
             collectionDict = raw.get("collection")
             if isinstance(collectionDict, dict):
                 # safe copy or direct update
-                return {**raw, "collectionName": collectionDict.get("name")}
+                return {**raw, "collectionName": collectionDict.get("abbr")}
         return raw
 
 
@@ -148,7 +148,7 @@ class BaseLobidGND(BaseModel):
         for item in self.sameAs:
             # match explicitly by collection name or URL pattern
             isWikidata = (
-                item.collectionName == "Wikidata" 
+                item.collectionName == "WIKIDATA" 
                 or (item.idURL and "wikidata.org/entity/" in item.idURL)
             )
             if isWikidata and item.idURL:
